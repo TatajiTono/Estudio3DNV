@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="livingWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE5DC"/>
+      <stop offset="100%" stop-color="#DCD4C7"/>
+    </linearGradient>
+    <linearGradient id="livingFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C4B49F"/>
+      <stop offset="100%" stop-color="#AB977F"/>
+    </linearGradient>
+    <linearGradient id="oakGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B08A67"/>
+      <stop offset="100%" stop-color="#8F6A49"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wall & Floor -->
+  <rect width="1600" height="790" fill="url(#livingWall)"/>
+  <rect y="790" width="1600" height="210" fill="url(#livingFloor)"/>
+  <rect y="782" width="1600" height="12" fill="#CFC4B4"/>
+
+  <!-- Floating Shelf (surface at y=340, x center=896 => 56%) -->
+  <rect x="690" y="340" width="420" height="22" rx="4" fill="#8C6746"/>
+  <rect x="690" y="362" width="420" height="8" fill="#6A4B31" opacity="0.35"/>
+  <!-- Small books & vase on shelf -->
+  <rect x="720" y="274" width="18" height="66" rx="2" fill="#6F7D71"/>
+  <rect x="742" y="286" width="16" height="54" rx="2" fill="#C48F73"/>
+  <rect x="762" y="294" width="15" height="46" rx="2" fill="#4B4A48"/>
+  <path d="M1018 340 C1012 316 1018 292 1032 288 C1046 292 1052 316 1046 340 Z" fill="#D5C8B8"/>
+
+  <!-- Minimalist TV on wall above left rack -->
+  <rect x="115" y="315" width="385" height="235" rx="10" fill="#232428"/>
+  <rect x="128" y="328" width="359" height="209" rx="4" fill="#2E3138"/>
+  <polygon points="128,328 330,328 190,537 128,537" fill="#FFFFFF" opacity="0.04"/>
+
+  <!-- TV Rack (surface at y=690, x=352 => 22% clear spot on rack) -->
+  <rect x="90" y="690" width="490" height="118" rx="8" fill="url(#oakGrad)"/>
+  <rect x="112" y="712" width="142" height="74" rx="4" fill="#BA936F"/>
+  <rect x="266" y="712" width="142" height="74" rx="4" fill="#9E7755"/>
+  <rect x="420" y="712" width="140" height="74" rx="4" fill="#BA936F"/>
+  <rect x="122" y="808" width="16" height="46" rx="3" fill="#6D4F36"/>
+  <rect x="534" y="808" width="16" height="46" rx="3" fill="#6D4F36"/>
+
+  <!-- Modern Linen Sofa -->
+  <rect x="655" y="548" width="510" height="190" rx="26" fill="#CFC7BA"/>
+  <rect x="688" y="572" width="212" height="122" rx="18" fill="#DED7CB"/>
+  <rect x="916" y="572" width="212" height="122" rx="18" fill="#DED7CB"/>
+  <rect x="655" y="665" width="510" height="122" rx="18" fill="#E6E0D6" stroke="#CFC7BA" stroke-width="3"/>
+  <rect x="642" y="618" width="48" height="168" rx="16" fill="#D4CCC0"/>
+  <rect x="1130" y="618" width="48" height="168" rx="16" fill="#D4CCC0"/>
+  <!-- Accent cushion -->
+  <rect x="705" y="614" width="84" height="72" rx="14" fill="#C67B5C" opacity="0.85"/>
+  <rect x="678" y="787" width="16" height="48" rx="4" fill="#6D4F36"/>
+  <rect x="1126" y="787" width="16" height="48" rx="4" fill="#6D4F36"/>
+
+  <!-- Round Side Table / Mesa Auxiliar (surface at y=680, x center=1296 => 81%) -->
+  <ellipse cx="1296" cy="684" rx="96" ry="14" fill="#9E7856"/>
+  <rect x="1200" y="680" width="192" height="14" rx="7" fill="#B58E6B"/>
+  <line x1="1244" y1="694" x2="1228" y2="846" stroke="#6D4F36" stroke-width="11" stroke-linecap="round"/>
+  <line x1="1348" y1="694" x2="1364" y2="846" stroke="#6D4F36" stroke-width="11" stroke-linecap="round"/>
+  <line x1="1296" y1="694" x2="1296" y2="840" stroke="#6D4F36" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Potted architectural plant on far right -->
+  <path d="M1455 772 L1525 772 L1512 850 L1468 850 Z" fill="#C7B9A7"/>
+  <path d="M1490 772 C1475 710 1445 675 1440 620 C1470 655 1485 695 1490 772 Z" fill="#6D7E69"/>
+  <path d="M1490 772 C1505 705 1538 660 1550 612 C1520 650 1502 695 1490 772 Z" fill="#5D6F5A"/>
+  <path d="M1490 772 C1485 700 1495 645 1505 588 C1510 645 1505 705 1490 772 Z" fill="#7D8F79"/>
+
+  <!-- Area rug -->
+  <rect x="520" y="868" width="760" height="82" rx="40" fill="#E3DBD0" opacity="0.7"/>
+</svg>

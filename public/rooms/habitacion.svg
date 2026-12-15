@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECE7DF"/>
+      <stop offset="100%" stop-color="#DFD8CC"/>
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8B9A6"/>
+      <stop offset="100%" stop-color="#B09E88"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A67E5B"/>
+      <stop offset="100%" stop-color="#8B6544"/>
+    </linearGradient>
+    <linearGradient id="bedGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F4EE"/>
+      <stop offset="100%" stop-color="#E4DDD2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wall & Floor -->
+  <rect width="1600" height="790" fill="url(#wallGrad)"/>
+  <rect y="790" width="1600" height="210" fill="url(#floorGrad)"/>
+  <rect y="782" width="1600" height="12" fill="#D2C8B9"/>
+
+  <!-- Subtle architectural wall molding -->
+  <rect x="70" y="90" width="1460" height="630" stroke="#D7CFC2" stroke-width="2" fill="none" opacity="0.7"/>
+
+  <!-- Soft window daylight cast on left -->
+  <polygon points="0,0 320,0 180,790 0,790" fill="#FFFDF8" opacity="0.22"/>
+
+  <!-- Minimalist framed print above bed -->
+  <rect x="495" y="165" width="290" height="210" rx="4" fill="#F8F5F0" stroke="#B6A898" stroke-width="6"/>
+  <circle cx="610" cy="255" r="46" fill="#D5B89E" opacity="0.65"/>
+  <path d="M555 320 Q640 245 730 315" stroke="#8E7B68" stroke-width="4" fill="none" opacity="0.65"/>
+
+  <!-- Slatted wood headboard -->
+  <rect x="360" y="420" width="560" height="230" rx="10" fill="#9A7555"/>
+  <g stroke="#7F5D40" stroke-width="3" opacity="0.45">
+    <line x1="395" y1="420" x2="395" y2="650"/>
+    <line x1="435" y1="420" x2="435" y2="650"/>
+    <line x1="475" y1="420" x2="475" y2="650"/>
+    <line x1="515" y1="420" x2="515" y2="650"/>
+    <line x1="555" y1="420" x2="555" y2="650"/>
+    <line x1="595" y1="420" x2="595" y2="650"/>
+    <line x1="635" y1="420" x2="635" y2="650"/>
+    <line x1="675" y1="420" x2="675" y2="650"/>
+    <line x1="715" y1="420" x2="715" y2="650"/>
+    <line x1="755" y1="420" x2="755" y2="650"/>
+    <line x1="795" y1="420" x2="795" y2="650"/>
+    <line x1="835" y1="420" x2="835" y2="650"/>
+    <line x1="875" y1="420" x2="875" y2="650"/>
+  </g>
+
+  <!-- Pillows -->
+  <rect x="395" y="545" width="225" height="92" rx="28" fill="#FAF8F4" stroke="#DDD4C7" stroke-width="3"/>
+  <rect x="660" y="545" width="225" height="92" rx="28" fill="#FAF8F4" stroke="#DDD4C7" stroke-width="3"/>
+
+  <!-- Bed mattress & throw -->
+  <rect x="350" y="618" width="580" height="225" rx="18" fill="url(#bedGrad)" stroke="#D8CFC2" stroke-width="3"/>
+  <rect x="350" y="720" width="580" height="95" rx="10" fill="#B9A692" opacity="0.48"/>
+  <rect x="372" y="843" width="22" height="32" rx="4" fill="#6F5138"/>
+  <rect x="886" y="843" width="22" height="32" rx="4" fill="#6F5138"/>
+
+  <!-- Left Nightstand (surface at y=670, x center=256 => 16%) -->
+  <rect x="166" y="670" width="180" height="142" rx="6" fill="url(#woodGrad)"/>
+  <rect x="180" y="688" width="152" height="48" rx="4" fill="#B38A67"/>
+  <rect x="180" y="746" width="152" height="50" rx="4" fill="#A27957"/>
+  <line x1="238" y1="712" x2="274" y2="712" stroke="#6E4E34" stroke-width="4" stroke-linecap="round"/>
+  <line x1="238" y1="771" x2="274" y2="771" stroke="#6E4E34" stroke-width="4" stroke-linecap="round"/>
+  <rect x="182" y="812" width="14" height="44" rx="3" fill="#6F5138"/>
+  <rect x="316" y="812" width="14" height="44" rx="3" fill="#6F5138"/>
+
+  <!-- Right Nightstand (surface at y=670, x center=1024 => 64%) -->
+  <rect x="934" y="670" width="180" height="142" rx="6" fill="url(#woodGrad)"/>
+  <rect x="948" y="688" width="152" height="48" rx="4" fill="#B38A67"/>
+  <rect x="948" y="746" width="152" height="50" rx="4" fill="#A27957"/>
+  <line x1="1006" y1="712" x2="1042" y2="712" stroke="#6E4E34" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1006" y1="771" x2="1042" y2="771" stroke="#6E4E34" stroke-width="4" stroke-linecap="round"/>
+  <rect x="950" y="812" width="14" height="44" rx="3" fill="#6F5138"/>
+  <rect x="1084" y="812" width="14" height="44" rx="3" fill="#6F5138"/>
+
+  <!-- Dresser / Cómoda on right (surface at y=560, x center=1376 => 86%) -->
+  <rect x="1220" y="560" width="312" height="252" rx="8" fill="url(#woodGrad)"/>
+  <rect x="1238" y="580" width="276" height="62" rx="4" fill="#B38A67"/>
+  <rect x="1238" y="654" width="276" height="62" rx="4" fill="#A87F5D"/>
+  <rect x="1238" y="728" width="276" height="64" rx="4" fill="#9D7452"/>
+  <line x1="1352" y1="611" x2="1400" y2="611" stroke="#6E4E34" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1352" y1="685" x2="1400" y2="685" stroke="#6E4E34" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1352" y1="760" x2="1400" y2="760" stroke="#6E4E34" stroke-width="4" stroke-linecap="round"/>
+  <rect x="1244" y="812" width="18" height="44" rx="3" fill="#6F5138"/>
+  <rect x="1490" y="812" width="18" height="44" rx="3" fill="#6F5138"/>
+
+  <!-- Floor rug -->
+  <ellipse cx="640" cy="915" rx="480" ry="42" fill="#E6DED2" opacity="0.72"/>
+</svg>

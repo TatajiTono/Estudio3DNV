@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="deskWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECE9E3"/>
+      <stop offset="100%" stop-color="#DED9D0"/>
+    </linearGradient>
+    <linearGradient id="deskFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9BEB0"/>
+      <stop offset="100%" stop-color="#B0A291"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B68F6B"/>
+      <stop offset="100%" stop-color="#9A7350"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wall & Floor -->
+  <rect width="1600" height="790" fill="url(#deskWall)"/>
+  <rect y="790" width="1600" height="210" fill="url(#deskFloor)"/>
+  <rect y="782" width="1600" height="12" fill="#D2C9BC"/>
+
+  <!-- Pegboard on left wall -->
+  <rect x="175" y="180" width="320" height="270" rx="12" fill="#E2DCD2" stroke="#CBC3B7" stroke-width="3"/>
+  <g fill="#B3AA9E">
+    <circle cx="220" cy="225" r="4"/><circle cx="270" cy="225" r="4"/><circle cx="320" cy="225" r="4"/><circle cx="370" cy="225" r="4"/><circle cx="420" cy="225" r="4"/><circle cx="460" cy="225" r="4"/>
+    <circle cx="220" cy="275" r="4"/><circle cx="270" cy="275" r="4"/><circle cx="320" cy="275" r="4"/><circle cx="370" cy="275" r="4"/><circle cx="420" cy="275" r="4"/><circle cx="460" cy="275" r="4"/>
+    <circle cx="220" cy="325" r="4"/><circle cx="270" cy="325" r="4"/><circle cx="320" cy="325" r="4"/><circle cx="370" cy="325" r="4"/><circle cx="420" cy="325" r="4"/><circle cx="460" cy="325" r="4"/>
+    <circle cx="220" cy="375" r="4"/><circle cx="270" cy="375" r="4"/><circle cx="320" cy="375" r="4"/><circle cx="370" cy="375" r="4"/><circle cx="420" cy="375" r="4"/><circle cx="460" cy="375" r="4"/>
+  </g>
+  <!-- Small note pinned on pegboard -->
+  <rect x="245" y="245" width="90" height="72" rx="4" fill="#FAF7F0" stroke="#D7D0C5" stroke-width="2"/>
+  <line x1="262" y1="272" x2="318" y2="272" stroke="#C5BCB0" stroke-width="3"/>
+  <line x1="262" y1="290" x2="305" y2="290" stroke="#C5BCB0" stroke-width="3"/>
+
+  <!-- Upper Bookshelf / Biblioteca superior (surface at y=310, x center=1216 => 76%) -->
+  <rect x="1030" y="310" width="390" height="20" rx="4" fill="#8C6746"/>
+  <rect x="1030" y="330" width="390" height="7" fill="#6A4B31" opacity="0.3"/>
+  <!-- Books on left side of shelf -->
+  <rect x="1055" y="236" width="22" height="74" rx="2" fill="#4A4E54"/>
+  <rect x="1081" y="250" width="18" height="60" rx="2" fill="#C4795B"/>
+  <rect x="1103" y="242" width="20" height="68" rx="2" fill="#7D8E7D"/>
+
+  <!-- Studio Monitor in center of desk -->
+  <rect x="600" y="365" width="400" height="238" rx="12" fill="#1F2125"/>
+  <rect x="614" y="379" width="372" height="208" rx="5" fill="#2C3038"/>
+  <rect x="772" y="603" width="56" height="50" fill="#A8AAB0"/>
+  <rect x="726" y="648" width="148" height="12" rx="6" fill="#8E9198"/>
+
+  <!-- Keyboard & desk mat -->
+  <rect x="635" y="662" width="330" height="10" rx="4" fill="#474A51"/>
+
+  <!-- Wide Oak Desk (surface at y=660; left spot x=320 => 20%, right spot x=1264 => 79%) -->
+  <rect x="145" y="660" width="1310" height="32" rx="6" fill="url(#deskTop)"/>
+  <rect x="180" y="692" width="26" height="218" rx="4" fill="#2B2C30"/>
+  <rect x="1394" y="692" width="26" height="218" rx="4" fill="#2B2C30"/>
+  <!-- Drawer unit under right side -->
+  <rect x="1145" y="692" width="230" height="205" rx="6" fill="#E6E1D8" stroke="#CFC7BC" stroke-width="2"/>
+  <line x1="1162" y1="760" x2="1358" y2="760" stroke="#D3CBC0" stroke-width="2"/>
+  <line x1="1162" y1="828" x2="1358" y2="828" stroke="#D3CBC0" stroke-width="2"/>
+  <line x1="1240" y1="726" x2="1280" y2="726" stroke="#8C867E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1240" y1="794" x2="1280" y2="794" stroke="#8C867E" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1240" y1="862" x2="1280" y2="862" stroke="#8C867E" stroke-width="4" stroke-linecap="round"/>
+</svg>
