@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import type { LightTone } from "@/types/catalog";
-import { ProceduralLamp } from "./ProceduralLamp";
+import { GlbLampModel } from "./GlbLampModel";
 
 export interface LampCanvasProps {
   isOn: boolean;
@@ -85,25 +85,27 @@ export default function LampCanvas({
     <Canvas
       dpr={[1, 2]}
       shadows
-      camera={{ position: [0, 1.15, 4.1], fov: 36 }}
+      camera={{ position: [0, 1.85, 4.6], fov: 36 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       className="h-full w-full touch-none"
     >
       <StudioAtmosphere isOn={isOn} />
 
-      <ProceduralLamp
-        isOn={isOn}
-        filamentColor={filamentColor}
-        lightTone={lightTone}
-      />
+      <Suspense fallback={null}>
+        <GlbLampModel
+          isOn={isOn}
+          filamentColor={filamentColor}
+          lightTone={lightTone}
+        />
+      </Suspense>
 
-      {/* Base de apoyo sutil para reflejar la luz cálida cuando está encendido */}
+      {/* Base de apoyo sutil en y = 0 para reflejar la luz cálida cuando está encendido */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -0.925, 0]}
+        position={[0, -0.005, 0]}
         receiveShadow
       >
-        <circleGeometry args={[3.2, 64]} />
+        <circleGeometry args={[3.4, 64]} />
         <meshStandardMaterial
           color={isOn ? "#1B1C22" : "#EAE4DA"}
           roughness={0.88}
@@ -112,22 +114,22 @@ export default function LampCanvas({
       </mesh>
 
       <ContactShadows
-        position={[0, -0.92, 0]}
+        position={[0, 0.001, 0]}
         opacity={isOn ? 0.65 : 0.35}
         scale={5.5}
         blur={2.2}
-        far={2.6}
+        far={2.8}
       />
 
       <OrbitControls
         enablePan={false}
         enableDamping
         dampingFactor={0.07}
-        minDistance={2.6}
-        maxDistance={6.0}
+        minDistance={2.8}
+        maxDistance={6.5}
         minPolarAngle={Math.PI / 5}
         maxPolarAngle={Math.PI / 2.04}
-        target={[0, 0.1, 0]}
+        target={[0, 1.05, 0]}
       />
     </Canvas>
   );
