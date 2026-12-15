@@ -7,8 +7,10 @@ import * as THREE from "three";
 import type { LightTone } from "@/types/catalog";
 
 // Constantes de ajuste rápido para orientación y encastre entre base y pantalla
-const MODEL_ROTATION_X = -Math.PI / 2;
-const SHADE_Y_OFFSET = 0;
+const MODEL_ROTATION_X = 0;
+const BASE_ROTATION: [number, number, number] = [MODEL_ROTATION_X, 0, 0];
+const SHADE_ROTATION: [number, number, number] = [MODEL_ROTATION_X, 0, 0];
+const SHADE_Y_OFFSET = -0.05; // Desplazamiento vertical (en unidades normalizadas) para encastrar en el aro
 const TARGET_HEIGHT = 2.2;
 
 const basePath = process.env.NODE_ENV === "production" ? "/Estudio3DNV" : "";
@@ -39,51 +41,73 @@ export function GlbLampModel({
   const baseMaterialRef = useRef<THREE.MeshStandardMaterial | null>(null);
   const shadeMaterialRef = useRef<THREE.MeshStandardMaterial | null>(null);
 
-  // Clonamos ambas escenas y normalizamos escala, centrado en X/Z y apoyo en y = 0 con Box3
-  const { baseScene, shadeScene, normalizedScale, offset } = useMemo(() => {
+  // Centramos y apilamos ambas piezas de forma independiente con Box3 antes de escalar el conjunto
+  const {
+    baseScene,
+    shadeScene,
+    baseOffset,
+    shadeOffset,
+    normalizedScale,
+  } = useMemo(() => {
     const clonedBase = baseGltf.scene.clone(true);
     const clonedShade = shadeGltf.scene.clone(true);
 
-    const measureGroup = new THREE.Group();
-
+    // 1) Medimos la base con su rotación aplicada
     const baseHolder = new THREE.Group();
-    baseHolder.rotation.x = MODEL_ROTATION_X;
+    baseHolder.rotation.set(...BASE_ROTATION);
     baseHolder.add(clonedBase);
+    baseHolder.updateMatrixWorld(true);
 
-    const shadeHolder = new THREE.Group();
-    shadeHolder.rotation.x = MODEL_ROTATION_X;
-    shadeHolder.add(clonedShade);
-
-    measureGroup.add(baseHolder, shadeHolder);
-    measureGroup.updateMatrixWorld(true);
-
-    const box = new THREE.Box3().setFromObject(measureGroup);
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    box.getSize(size);
-    box.getCenter(center);
-
-    const scale = size.y > 0.0001 ? TARGET_HEIGHT / size.y : 1;
-
-    // Desacoplamos los clones del grupo temporal para montarlos en el grafo de R3F
+    const baseBox = new THREE.Box3().setFromObject(baseHolder);
+    const baseCenter = new THREE.Vector3();
+    const baseSize = new THREE.Vector3();
+    baseBox.getCenter(baseCenter);
+    baseBox.getSize(baseSize);
     baseHolder.remove(clonedBase);
+
+    // Base centrada en X/Z y apoyada en y = 0 (su tope queda en baseSize.y)
+    const computedBaseOffset: [number, number, number] = [
+      -baseCenter.x,
+      -baseBox.min.y,
+      -baseCenter.z,
+    ];
+
+    // 2) Medimos la pantalla con su rotación aplicada
+    const shadeHolder = new THREE.Group();
+    shadeHolder.rotation.set(...SHADE_ROTATION);
+    shadeHolder.add(clonedShade);
+    shadeHolder.updateMatrixWorld(true);
+
+    const shadeBox = new THREE.Box3().setFromObject(shadeHolder);
+    const shadeCenter = new THREE.Vector3();
+    const shadeSize = new THREE.Vector3();
+    shadeBox.getCenter(shadeCenter);
+    shadeBox.getSize(shadeSize);
     shadeHolder.remove(clonedShade);
+
+    // Pantalla centrada en X/Z y apoyada justo sobre el tope de la base (baseSize.y)
+    const computedShadeOffset: [number, number, number] = [
+      -shadeCenter.x,
+      baseSize.y - shadeBox.min.y,
+      -shadeCenter.z,
+    ];
+
+    // 3) Escala global para que el conjunto completo mida ~2.2 unidades de alto
+    const totalRawHeight = baseSize.y + shadeSize.y;
+    const scale = totalRawHeight > 0.0001 ? TARGET_HEIGHT / totalRawHeight : 1;
 
     return {
       baseScene: clonedBase,
       shadeScene: clonedShade,
+      baseOffset: computedBaseOffset,
+      shadeOffset: computedShadeOffset,
       normalizedScale: scale,
-      offset: [
-        -center.x * scale,
-        -box.min.y * scale,
-        -center.z * scale,
-      ] as [number, number, number],
     };
   }, [baseGltf.scene, shadeGltf.scene]);
 
   const emissiveHex = EMISSIVE_COLORS[lightTone];
 
-  // Creamos y asignamos materiales PLA una sola vez por par de escenas (cero realocación al cambiar color)
+  // Creamos y asignamos materiales PLA una sola vez por par de escenas
   useEffect(() => {
     const baseMaterial = new THREE.MeshStandardMaterial({
       roughness: 0.75,
@@ -169,17 +193,22 @@ export function GlbLampModel({
 
   return (
     <group>
-      {/* Conjunto normalizado: ~2.2 unidades de alto, centrado en X/Z y apoyado en y = 0 */}
-      <group position={offset} scale={normalizedScale}>
-        {/* Base mate (velador-base-v1.glb) */}
-        <group rotation={[MODEL_ROTATION_X, 0, 0]}>
-          <primitive object={baseScene} />
+      {/* Base mate (velador-base-v1.glb): centrada en X/Z y apoyada en y = 0 */}
+      <group scale={normalizedScale}>
+        <group position={baseOffset}>
+          <group rotation={BASE_ROTATION}>
+            <primitive object={baseScene} />
+          </group>
         </group>
+      </group>
 
-        {/* Pantalla superior emisiva (velador-superior-v2.glb) */}
-        <group position={[0, SHADE_Y_OFFSET / normalizedScale, 0]}>
-          <group rotation={[MODEL_ROTATION_X, 0, 0]}>
-            <primitive object={shadeScene} />
+      {/* Pantalla superior emisiva (velador-superior-v2.glb): centrada en X/Z y apilada sobre la base + encastre */}
+      <group position={[0, SHADE_Y_OFFSET, 0]}>
+        <group scale={normalizedScale}>
+          <group position={shadeOffset}>
+            <group rotation={SHADE_ROTATION}>
+              <primitive object={shadeScene} />
+            </group>
           </group>
         </group>
       </group>
