@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import type { LightTone } from "@/types/catalog";
+import { withBasePath } from "@/lib/assetPath";
 
 export interface GlbLampModelProps {
   modelPath: string;
@@ -30,7 +31,7 @@ export function GlbLampModel({
   lightTone,
   scale = 1,
 }: GlbLampModelProps) {
-  const { scene } = useGLTF(modelPath);
+  const { scene } = useGLTF(withBasePath(modelPath));
   const pointLightRef = useRef<THREE.PointLight>(null);
 
   const clonedScene = useMemo(() => scene.clone(true), [scene]);
@@ -125,5 +126,5 @@ export function GlbLampModel({
 }
 
 export function preloadLampModel(modelPath: string) {
-  useGLTF.preload(modelPath);
+  useGLTF.preload(withBasePath(modelPath));
 }

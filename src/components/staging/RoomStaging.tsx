@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MapPin } from "lucide-react";
 import type { LightTone, PlacementSpot, RoomScene } from "@/types/catalog";
 import { ROOMS } from "@/data/rooms";
+import { withBasePath } from "@/lib/assetPath";
 import { LightSwitch } from "@/components/viewer-3d/LightSwitch";
 import { HotspotOverlay } from "./HotspotOverlay";
 import { Lamp25D } from "./Lamp25D";
@@ -93,7 +94,7 @@ export function RoomStaging({
         {/* Fondo arquitectónico con filtro noche animado */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={activeRoom.imageUrl}
+          src={withBasePath(activeRoom.imageUrl)}
           alt={`Ambiente ${activeRoom.name}`}
           className={`h-full w-full object-cover transition-all duration-700 ${
             isOn

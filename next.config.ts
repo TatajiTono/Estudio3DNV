@@ -1,14 +1,24 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
-const repoName = "Estudio3DNV"; // <-- Cambiá esto por el nombre exacto de tu repo
+const repoName = "Estudio3DNV"; // <-- Exactamente así, con mayúsculas
+const basePath = isProd ? `/${repoName}` : "";
 
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: isProd ? `/${repoName}` : "",
-  assetPrefix: isProd ? `/${repoName}/` : "",
-  images: {
-    unoptimized: true,
+  basePath,
+  assetPrefix: isProd ? `${basePath}/` : "",
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+  images: { unoptimized: true },
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
   },
 };
 
